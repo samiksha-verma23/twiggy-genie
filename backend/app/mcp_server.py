@@ -1,5 +1,6 @@
 
 from mcp.server.fastmcp import FastMCP, Context
+from mcp.server.transport_security import TransportSecuritySettings
 
 from app.data_store import RESTAURANTS, DISHES
 from app.safety import check_dish_safety
@@ -12,8 +13,18 @@ from datetime import datetime, timedelta, timezone
 mcp = FastMCP(
     "Twiggy Genie",
     stateless_http=True,
-    json_response=True
+    json_response=True,
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "twiggy-genie-backend-5rfw.onrender.com",
+            "twiggy-genie-backend-5rfw.onrender.com:*",
+            "localhost:*",
+            "127.0.0.1:*",
+        ],
+    ),
 )
+
 
 
 def get_user_from_context(ctx: Context):
