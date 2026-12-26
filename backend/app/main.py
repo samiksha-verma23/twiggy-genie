@@ -9,6 +9,7 @@ from app.routers.cart import router as cart_router
 from app.routers.catalogue import router as catalogue_router
 from app.routers.auth import router as auth_router
 from app.routers.chat import router as chat_router
+import os
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with mcp.session_manager.run():
@@ -20,9 +21,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+allowed_origins = ["http://localhost:5173"]
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

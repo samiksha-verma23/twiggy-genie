@@ -16,7 +16,7 @@ import {
 
 import "./MyOrders.css";
 
-const API = "http://127.0.0.1:8000";
+import { API } from "../config";
 
 function decodeHtmlEntities(value) {
   const textarea = document.createElement("textarea");

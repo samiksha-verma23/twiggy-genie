@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import "./ExploreFood.css";
 
-const API = "http://127.0.0.1:8000";
+import { API } from "../config";
 
 const cities = [
   "Bengaluru", "Mumbai", "Delhi",

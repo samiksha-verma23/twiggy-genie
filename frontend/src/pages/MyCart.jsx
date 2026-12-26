@@ -18,7 +18,7 @@ import {
 
 import "./MyCart.css";
 
-const API = "http://127.0.0.1:8000";
+import { API } from "../config";
 
 function MyCart({ token, onCartUpdate }) {
   const [cart, setCart] = useState({

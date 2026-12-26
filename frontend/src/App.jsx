@@ -2,6 +2,7 @@
 import MyCart from "./pages/MyCart";
 import MyOrders from "./pages/MyOrders";
 import MyProfile from "./pages/MyProfile";
+import { API } from "./config";
 import ExploreFood from "./pages/ExploreFood";
 import { useEffect, useState } from "react";
 import {
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8000";
+
 
 function decodeHtmlEntities(value) {
   const textarea = document.createElement("textarea");
