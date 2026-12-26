@@ -186,6 +186,52 @@ def detect_vegetarian_request(message, profile):
 
     return message_requests_veg or profile_requests_veg
 
+def extract_chat_allergens(message, profile):
+    """Combine explicitly mentioned chat allergies with saved profile allergies."""
+
+    aliases = {
+        "peanut": r"peanuts?|groundnuts?",
+        "tree_nut": r"tree nuts?|almonds?|cashews?|walnuts?|pistachios?|hazelnuts?",
+        "milk": r"milk|dairy",
+        "egg": r"eggs?",
+        "soy": r"soy(?:beans?)?",
+        "wheat": r"wheat|gluten",
+        "sesame": r"sesame|til",
+        "fish": r"fish",
+        "shellfish": r"shellfish|prawns?|shrimp|crabs?|lobsters?"
+    }
+
+    existing = profile.get("allergens", [])
+
+    if isinstance(existing, str):
+        existing = [existing]
+
+    if not isinstance(existing, (list, tuple, set)):
+        existing = []
+
+    detected = {
+        str(item).strip().lower()
+        for item in existing
+        if str(item).strip()
+    }
+
+    text = message.lower()
+
+    for allergen, term in aliases.items():
+        pattern = (
+            rf"(?:\b(?:allerg\w*|intolerant|sensitive)\b"
+            rf".{{0,40}}\b(?:{term})\b)"
+            rf"|(?:\b(?:{term})\b.{{0,40}}"
+            rf"\b(?:allerg\w*|intolerant)\b)"
+            rf"|(?:\b(?:avoid|without|no)\b.{{0,20}}\b(?:{term})\b)"
+        )
+
+        if re.search(pattern, text):
+            detected.add(allergen)
+
+    return sorted(detected)
+
+
 
 def extract_city(message, profile):
     city_match = re.search(
@@ -243,6 +289,15 @@ async def generate_response(
     if not isinstance(profile, dict):
         profile = {}
 
+    # Merge allergies mentioned in chat with saved profile allergies.
+    effective_profile = dict(profile)
+    effective_profile["allergens"] = extract_chat_allergens(
+        message,
+        profile
+    )
+    print("GENIE ACTIVE ALLERGIES:", effective_profile["allergens"])
+
+    
     discovery_keywords = (
         "restaurant",
         "restaurants",
@@ -293,7 +348,7 @@ async def generate_response(
             restaurant_recommendations = (
                 filter_genie_recommendations(
                     city_restaurants,
-                    profile=profile,
+                    profile=effective_profile,
                     vegetarian=vegetarian,
                     budget=budget,
                     limit=5
@@ -338,7 +393,7 @@ async def generate_response(
     interaction = client.interactions.create(
         model=MODEL,
         input=(
-            f"Authenticated user profile: {json.dumps(profile)}\n\n"
+            f"Authenticated user profile: {json.dumps(effective_profile)}\n\n"
             f"User request: {message}"
             f"{discovery_context}"
         ),
