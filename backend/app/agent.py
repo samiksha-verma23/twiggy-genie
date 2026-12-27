@@ -43,6 +43,13 @@ CART AND ORDERS:
 12. Show the complete cart before checkout.
 13. NEVER call place_order. Explicit confirmation must be
     handled separately by the backend.
+14. Before adding or confirming an order, calculate the
+    estimated total using actual dish prices and quantities.
+15. If the estimated order total exceeds ₹2000, clearly
+    tell the user the total and ask whether they want to
+    continue. Do not proceed without their confirmation.
+16. Never assume that a request to order is confirmation
+    to place the order.
 
 SAFETY:
 14. Respect authenticated user preferences and allergies.
@@ -105,6 +112,24 @@ def filter_genie_recommendations(
                 dish.get("veg_type", "")
             ).strip().lower() != "veg":
                 continue
+
+            profile_diet = str(
+                profile.get(
+                    "dietary_preference",
+                    profile.get("diet", "")
+                ) or ""
+            ).strip().lower()
+
+            if profile_diet == "jain":
+                jain_value = dish.get("jain_friendly")
+
+                is_jain_friendly = (
+                    jain_value is True
+                    or str(jain_value).strip().lower()
+                    in {"true", "1", "yes"}
+                )
+                if not is_jain_friendly:
+                    continue
 
             try:
                 price = float(dish.get("price"))
@@ -180,7 +205,7 @@ def filter_genie_recommendations(
 def detect_vegetarian_request(message, profile):
     message_requests_veg = bool(
         re.search(
-            r"\b(vegetarian|veg|pure veg)\b",
+            r"\b(vegetarian|veg|pure veg|jain)\b",
             message,
             re.IGNORECASE
         )
@@ -196,11 +221,11 @@ def detect_vegetarian_request(message, profile):
     profile_requests_veg = profile_diet in {
         "vegetarian",
         "veg",
-        "pure veg"
+        "pure veg",
+        "jain"
     }
 
     return message_requests_veg or profile_requests_veg
-
 
 def extract_chat_allergens(message, profile):
     """Extract allergy mentions and include saved profile allergies."""
@@ -376,13 +401,48 @@ async def generate_response(
         "cuisine",
         "recommend",
         "recommendation",
-        "menu"
+        "menu",
+        "vegetarian",
+        "non-vegetarian",
+        "non vegetarian",
+        "veg",
+        "jain",
+        "eggetarian",
+        "biryani",
+        "paneer",
+        "chicken",
+        "mutton",
+        "fish",
+        "prawn",
+        "shrimp",
+        "curry",
+        "dosa",
+        "idli",
+        "rice",
+        "noodles",
+        "pizza",
+        "burger",
+        "sandwich",
+        "dessert",
+        "sweet",
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack",
+        "spicy",
+        "craving",
+        "hungry",
+        "order food",
+        "something to eat",
+        "something nice"
     )
 
     is_discovery = any(
         word in message.lower()
         for word in discovery_keywords
     )
+
+
 
     restaurant_recommendations = []
     discovery_context = ""

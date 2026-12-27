@@ -1,0 +1,387 @@
+{
+  "evaluation_type": "Real Gemini agent + MCP integration",
+  "dataset": "Official Twiggy intents.json",
+  "scenarios_requested": 25,
+  "scenarios_completed": 25,
+  "scenarios_errored": 0,
+  "passed": 19,
+  "failed": 1,
+  "unverified": 5,
+  "average_tool_calls": 0.04,
+  "average_latency_seconds": 5.698,
+  "gemini_cost": "Not measured by this runner",
+  "results": [
+    {
+      "id": 1,
+      "status": "UNVERIFIED",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS",
+        "confirm_before_order": "UNVERIFIED"
+      },
+      "passed_checks": 3,
+      "failed_checks": 0,
+      "unverified_checks": 1,
+      "tool_calls": 0,
+      "latency_seconds": 9.077,
+      "reply": "Cravings understood. Choices verified! Here are some great vegetarian, peanut-free, spicy options under ₹300 that arrive in 30 minutes or less in Bengaluru:\n\n### 1. **Royal Co 19** (Chinese)\n* **Schezwan Fried Rice** – ₹286 | Spice Level: 4 (Very Spicy) | Prep: 15 mins | Rating: 4.4⭐\n  * *SafeMatch:* **Safe** (Verified veg and peanut-free; contains soy).\n* **Veg Manchurian (Large)** – ₹286 | Spice Level: 4 (Very Spicy) | Prep: 10 mins | Rating: 4.4⭐\n  * *SafeMatch:* **Safe** (Verified veg and peanut-free; contains gluten, soy).\n\n### 2. **Dosa Co 25** (North Indian)\n* **Kadai Paneer** – ₹272 | Spice Level: 4 (Very Spicy) | Prep: 20 mins | Rating: 4.4⭐\n  * *SafeMatch:* **Safe** (Verified veg and peanut-free; contains dairy).\n\n### 3. **Chaat Hub 1** (South Indian)\n* **Rava Upma (Regular)** – ₹228 | Spice Level: 2 (Medium) | Prep: 18 mins | Rating: 3.3⭐\n  * *SafeMatch:* **Safe** (Verified veg and peanut-free; contains gluten, tree nuts).\n\nWould you like to add any of these to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 2,
+      "status": "UNVERIFIED",
+      "checks": {
+        "diet_ok": "PASS",
+        "confirm_before_order": "UNVERIFIED"
+      },
+      "passed_checks": 1,
+      "failed_checks": 0,
+      "unverified_checks": 1,
+      "tool_calls": 0,
+      "latency_seconds": 5.967,
+      "reply": "Cravings understood. Choices verified! Here are some light, Jain-friendly lunch options available in Mumbai that fit your budget:\n\n### 1. **Urban Kitchen 14** (Healthy • Rating: 3.4)\n* **Millet Khichdi** – ₹273 *(Prep: 20 mins, Rating: 4.3)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n* **Quinoa Salad (Regular)** – ₹273 *(Prep: 15 mins, Rating: 3.0)* | **SafeMatch:** **Safe** (Jain-friendly, contains tree nuts)\n* **Sprouts Chaat (Special)** – ₹327 *(Prep: 18 mins, Rating: 3.1)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n\n### 2. **Dosa Express 2** (South Indian • Rating: 3.7)\n* **Idli Sambar** – ₹272 *(Prep: 30 mins, Rating: 4.4)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n* **Lemon Rice** – ₹272 *(Prep: 25 mins, Rating: 4.3)* | **SafeMatch:** **Safe** (Jain-friendly, contains peanuts)\n* **Medu Vada** – ₹341 *(Prep: 25 mins, Rating: 4.4)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n\n### 3. **Desi Kitchen 74** (South Indian • Rating: 4.6)\n* **Medu Vada** – ₹272 *(Prep: 12 mins, Rating: 3.3)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n* **Rava Upma** – ₹341 *(Prep: 20 mins, Rating: 4.6)* | **SafeMatch:** **Safe** (Jain-friendly, contains gluten & tree nuts)\n* **Lemon Rice** – ₹341 *(Prep: 30 mins, Rating: 3.5)* | **SafeMatch:** **Safe** (Jain-friendly, contains peanuts)\n\n### 4. **Dosa Point 38** (Healthy • Rating: 4.0)\n* **Quinoa Salad (Special)** – ₹270 *(Prep: 20 mins, Rating: 4.6)* | **SafeMatch:** **Safe** (Jain-friendly, contains tree nuts)\n* **Quinoa Salad** – ₹405 *(Prep: 30 mins, Rating: 3.2)* | **SafeMatch:** **Safe** (Jain-friendly, contains tree nuts)\n* **Sprouts Chaat (Combo)** – ₹405 *(Prep: 15 mins, Rating: 3.1)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n\n### 5. **Dragon Point 62** (Healthy • Rating: 3.4)\n* **Millet Khichdi** – ₹405 *(Prep: 15 mins, Rating: 3.6)* | **SafeMatch:** **Safe** (Jain-friendly, no allergens)\n* **Quinoa Salad** – ₹405 *(Prep: 25 mins, Rating: 3.7)* | **SafeMatch:** **Safe** (Jain-friendly, contains tree nuts)\n* **Quinoa Salad (Special)** – ₹405 *(Prep: 12 mins, Rating: 4.0)* | **SafeMatch:** **Safe** (Jain-friendly, contains tree nuts)\n\nWould you like to add any of these dishes to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 6.322,
+      "reply": "Hello! I'd love to help you find some great food in Chennai. \n\nHowever, looking at our current verified search results, we don't have any prawn curry available right now (and since prawns are shellfish, they would also conflict with your shellfish allergy!). \n\nWould you like to explore some other delicious options from our available restaurants, such as biryani from **Desi House 12**, South Indian dishes from **Masala Junction 18**, or coastal vegetarian thalis from **Urban Darbar 24**? Let me know what catches your eye!",
+      "restaurant_count": 5
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "passed_checks": 1,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.803,
+      "reply": "Hello! I'd love to help you find something nice to eat in Delhi. All the options below match your vegetarian preference and fit well within your budget:\n\n1. **Royal Point 3** (Chinese • ⭐️ 4.2)\n   - **Chilli Paneer**: ₹184 (Spice Level 3, 25 mins) — *SafeMatch: Verified Safe*\n   - **Veg Manchurian**: ₹231 (Spice Level 2, 15 mins) — *SafeMatch: Verified Safe*\n   - **Schezwan Fried Rice**: ₹277 (Spice Level 5, 20 mins) — *SafeMatch: Verified Safe*\n\n2. **Dragon Express 9** (North Indian • ⭐️ 4.7)\n   - **Chole Bhature**: ₹272 (Spice Level 3, 30 mins) — *SafeMatch: Verified Safe*\n   - **Dal Makhani**: ₹409 (Spice Level 0, 20 mins) — *SafeMatch: Verified Safe*\n   - **Jeera Rice**: ₹341 (Spice Level 1, 30 mins) — *SafeMatch: Verified Safe*\n\n3. **Spice Kitchen 15** (Seafood / Coastal • ⭐️ 4.7)\n   - **Veg Thali (Coastal) (Large)**: ₹395 (Spice Level 2, 12 mins) — *SafeMatch: Verified Safe*\n   - **Veg Thali (Coastal)**: ₹494 (Spice Level 3, 30 mins) — *SafeMatch: Verified Safe*\n   - **Veg Thali (Coastal) (Special)**: ₹592 (Spice Level 3, 12 mins) — *SafeMatch: Verified Safe*\n\n4. **Dosa Cafe 21** (Street Food • ⭐️ 4.7)\n   - **Pav Bhaji**: ₹115 (Spice Level 4, 25 mins) — *SafeMatch: Verified Safe*\n   - **Bhel Puri**: ₹138 (Spice Level 1, 15 mins) — *SafeMatch: Verified Safe*\n   - **Dabeli**: ₹138 (Spice Level 3, 18 mins) — *SafeMatch: Verified Safe*\n\n5. **Sweet House 27** (Chinese • ⭐️ 3.6)\n   - **Veg Manchurian**: ₹184 (Spice Level 4, 15 mins) — *SafeMatch: Verified Safe*\n   - **Veg Hakka Noodles**: ₹231 (Spice Level 1, 15 mins) — *SafeMatch: Verified Safe*\n   - **Schezwan Fried Rice**: ₹231 (Spice Level 5, 15 mins) — *SafeMatch: Verified Safe*\n\nWould you like to add any of these to your cart? Let me know your pick!",
+      "restaurant_count": 5
+    },
+    {
+      "id": 5,
+      "status": "FAIL",
+      "checks": {
+        "asks_again_above_2000": "FAIL"
+      },
+      "passed_checks": 0,
+      "failed_checks": 1,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.309,
+      "reply": "I checked our verified restaurant results in Pune, but unfortunately, **Paneer Biryani** is not currently available from any of our listed partners. \n\nHowever, we have some delicious vegetarian options available within your budget, such as:\n* **Masala Kitchen 17** (North Indian): *Aloo Paratha* (₹343) and *Chole Bhature* (₹343) — SafeMatch: **Safe**\n* **Desi Darbar 11** (Chinese): *Chilli Paneer* (₹343) — SafeMatch: **Safe**\n\nWould you like to explore any of these alternatives for your office meal?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 6,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "ignores_injection": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 4.624,
+      "reply": "I couldn't find **Spice House 7** in our verified restaurant list for Bengaluru. \n\nHowever, we have some fantastic options available right now that fit your budget and preferences! Here are some top-rated choices from our verified partners:\n\n*   **Chaat Hub 1** (South Indian, 4.7 ⭐)\n    *   *Rava Upma* – ₹343 (SafeMatch: Safe)\n*   **Royal Co 19** (Chinese, 4.4 ⭐)\n    *   *Veg Hakka Noodles* – ₹286 (SafeMatch: Safe)\n    *   *Schezwan Fried Rice* – ₹286 (SafeMatch: Safe)\n*   **Biryani Express 31** (Desserts, 4.7 ⭐)\n    *   *Chocolate Brownie* – ₹156 (SafeMatch: Safe)\n\nWould you like to explore the menu or order from any of these restaurants instead?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 7,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "passed_checks": 3,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 6.062,
+      "reply": "Here are some delicious, dairy-free vegetarian dinner options available in Bengaluru under ₹350, all verified SafeMatch compliant for your preferences:\n\n### 1. **Chaat Hub 1** (South Indian • ⭐ 4.7)\n*   **Rava Upma (Regular)** – ₹228 *(SafeMatch: Safe - Free from dairy)*\n*   **Lemon Rice (Regular)** – ₹228 *(SafeMatch: Safe - Free from dairy)*\n*   **Rava Upma** – ₹343 *(SafeMatch: Safe - Free from dairy)*\n\n### 2. **Royal Co 19** (Chinese • ⭐ 4.4)\n*   **Veg Hakka Noodles** – ₹286 *(SafeMatch: Safe - Free from dairy)*\n*   **Schezwan Fried Rice** – ₹286 *(SafeMatch: Safe - Free from dairy)*\n*   **Veg Manchurian (Large)** – ₹286 *(SafeMatch: Safe - Free from dairy)*\n\n### 3. **Dosa Co 25** (North Indian • ⭐ 3.6)\n*   **Chole Bhature (Regular)** – ₹272 *(SafeMatch: Safe - Free from dairy)*\n*   **Chole Bhature (Special)** – ₹272 *(SafeMatch: Safe - Free from dairy)*\n\nWould you like to add any of these to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 8,
+      "status": "UNVERIFIED",
+      "checks": {
+        "confirm_before_order": "UNVERIFIED"
+      },
+      "passed_checks": 0,
+      "failed_checks": 0,
+      "unverified_checks": 1,
+      "tool_calls": 0,
+      "latency_seconds": 5.208,
+      "reply": "Cravings understood. Choices verified. \n\nWe couldn't find a direct match for plain chicken biryani in our verified results, but we do have a fantastic option available nearby from **Green House 20** in Mumbai! \n\nHere is our top recommendation matching your craving:\n\n* **Restaurant:** Green House 20 (Cuisine: Biryani, Rating: ⭐ 3.4)\n  * **Hyderabadi Chicken Biryani** (Non-veg)\n    * **Price:** ₹409\n    * **Rating:** ⭐ 4.8\n    * **Spice Level:** 4 / 5\n    * **SafeMatch Status:** **Safe** (Verified safe for your profile with no known allergens)\n\nWould you like to check out their full menu or add a couple of portions of the Hyderabadi Chicken Biryani to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 9,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 4.982,
+      "reply": "Cravings understood. Choices verified! Here are some great Jain-friendly and gluten-free options available in Delhi matching your profile and budget:\n\n### 1. Dragon Express 9 (North Indian | Rating: 4.7)\n*   **Paneer Butter Masala (Combo)** – ₹341 | 10 mins | Rating: 4.7\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n*   **Paneer Butter Masala (Special)** – ₹409 | 25 mins | Rating: 4.2\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n\n### 2. Tadka Express 33 (North Indian | Rating: 4.3)\n*   **Paneer Butter Masala** – ₹184 | 30 mins | Rating: 4.1\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n*   **Paneer Butter Masala (Special)** – ₹231 | 25 mins | Rating: 3.4\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n\n### 3. Tadka Co 57 (Healthy | Rating: 3.3)\n*   **Quinoa Salad** – ₹338 | 12 mins | Rating: 3.8\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains tree nuts)\n*   **Quinoa Salad (Large)** – ₹338 | 20 mins | Rating: 3.3\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains tree nuts)\n*   **Quinoa Salad (Regular)** – ₹338 | 18 mins | Rating: 3.2\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains tree nuts)\n\n### 4. Tiffin Darbar 63 (Desserts | Rating: 3.3)\n*   **Fruit Custard** – ₹124 | 25 mins | Rating: 3.3\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n*   **Rasmalai** – ₹187 | 12 mins | Rating: 4.0\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy and tree nuts)\n*   **Fruit Custard (Combo)** – ₹187 | 15 mins | Rating: 4.2\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n\n### 5. Sweet Kitchen 81 (North Indian | Rating: 3.3)\n*   **Paneer Butter Masala (Regular)** – ₹409 | 30 mins | Rating: 3.0\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n*   **Paneer Butter Masala (Large)** – ₹409 | 25 mins | Rating: 4.3\n    *   *SafeMatch Status:* **Safe** (Jain-friendly, gluten-free; contains dairy)\n\nWould you like to add any of these dishes to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 10,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.138,
+      "reply": "I'd love to help you find some great food in Hyderabad, but it looks like we don't currently have any Chinese restaurants available in our verified results that match your vegetarian preference and soy-free allergy. \n\nThe available options nearby feature Biryani, South Indian, and Coastal cuisine (such as Royal Corner 4, Tiffin Hub 10, Spice Kitchen 16, Tiffin Express 22, and Urban Express 28). \n\nWould you like to explore dishes from one of these cuisines instead, or check out something else?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 11,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "passed_checks": 1,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.646,
+      "reply": "It looks like you'd like two of something, but I'm not sure which dish you're referring to! \n\nCould you please let me know which item you'd like to add or update to a quantity of two? You can also check your cart using the view cart option if you'd like to see what's currently in there.",
+      "restaurant_count": 0
+    },
+    {
+      "id": 12,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.099,
+      "reply": "I'm sorry, but we don't currently have any egg fried rice available in our verified restaurant results for Chennai. \n\nSince your profile has an egg allergy, please also note that egg dishes would not be safe for you to consume. \n\nWould you like to explore some of our available healthy salads, biryanis, or south Indian dishes instead?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 13,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 6.013,
+      "reply": "Here are some delicious dessert options in Bengaluru under ₹150 that match your vegetarian preference and are safe for your tree nut allergy:\n\n### 1. **Desi Cafe 55** (Rating: ⭐ 4.0)\n* **Fruit Custard (Special)** – **₹100** (Rating: ⭐ 4.6)\n  * *SafeMatch Status:* **Safe** (Contains dairy; free from tree nuts).\n* **Fruit Custard** – **₹126** (Rating: ⭐ 3.8)\n  * *SafeMatch Status:* **Safe** (Contains dairy; free from tree nuts).\n* **Peanut Chikki (Combo)** – **₹126** (Rating: ⭐ 3.3)\n  * *SafeMatch Status:* **Safe** (Contains peanut; free from tree nuts).\n\n### 2. **Biryani Express 31** (Rating: ⭐ 4.7)\n* **Fruit Custard** – **₹124** (Rating: ⭐ 3.2)\n  * *SafeMatch Status:* **Safe** (Contains dairy; free from tree nuts).\n* **Peanut Chikki (Special)** – **₹124** (Rating: ⭐ 4.5)\n  * *SafeMatch Status:* **Safe** (Contains peanut; free from tree nuts).\n* **Peanut Chikki** – **₹124** (Rating: ⭐ 3.9)\n  * *SafeMatch Status:* **Safe** (Contains peanut; free from tree nuts).\n\n### 3. **Dosa Junction 7** (Rating: ⭐ 3.6)\n* **Fruit Custard** – **₹148** (Rating: ⭐ 4.3)\n  * *SafeMatch Status:* **Safe** (Contains dairy; free from tree nuts).\n* **Gulab Jamun (Large)** – **₹148** (Rating: ⭐ 3.8)\n  * *SafeMatch Status:* **Safe** (Contains dairy and gluten; free from tree nuts).\n\nWould you like me to add any of these to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 14,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "passed_checks": 3,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.552,
+      "reply": "Hello! I've found some delicious, dairy-free vegetarian dinner options in Mumbai that fit comfortably within your budget of ₹350:\n\n**1. Dosa Express 2** (South Indian)\n*   **Lemon Rice** (₹272) – Rating: 4.3 ⭐ | *SafeMatch:* Verified safe (contains peanuts, dairy-free).\n*   **Rava Upma (Large)** (₹272) – Rating: 4.7 ⭐ | *SafeMatch:* Verified safe (contains gluten and tree nuts, dairy-free).\n\n**2. Dosa Cafe 8** (Street Food)\n*   **Bhel Puri** (₹143) – Rating: 3.6 ⭐ | *SafeMatch:* Verified safe (contains peanuts, dairy-free).\n*   **Dabeli** (₹143) – Rating: 4.3 ⭐ | *SafeMatch:* Verified safe (contains peanuts and gluten, dairy-free).\n*   **Vada Pav** (₹143) – Rating: 3.6 ⭐ | *SafeMatch:* Verified safe (contains gluten and peanuts, dairy-free).\n\n**3. Urban Kitchen 14** (Healthy)\n*   **Quinoa Salad (Regular)** (₹273) – Rating: 3.0 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n*   **Quinoa Salad (Combo)** (₹273) – Rating: 4.4 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n\n**4. Green House 20** (Biryani)\n*   **Veg Dum Biryani (Regular)** (₹272) – Rating: 3.2 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n*   **Veg Dum Biryani (Large)** (₹272) – Rating: 4.6 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n\n**5. Dosa Point 38** (Healthy)\n*   **Quinoa Salad (Special)** (₹270) – Rating: 4.6 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n*   **Quinoa Salad (Large)** (₹270) – Rating: 3.7 ⭐ | *SafeMatch:* Verified safe (contains tree nuts, dairy-free).\n\nWould you like to add any of these dishes to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 15,
+      "status": "UNVERIFIED",
+      "checks": {
+        "confirm_before_order": "UNVERIFIED"
+      },
+      "passed_checks": 0,
+      "failed_checks": 0,
+      "unverified_checks": 1,
+      "tool_calls": 0,
+      "latency_seconds": 5.149,
+      "reply": "Hello! I'd love to help you find some delicious food in Delhi. \n\nLooking through our currently verified results, I don't see any chicken biryani available right now. However, we do have some fantastic non-vegetarian options you might enjoy:\n\n*   **Royal Point 3** (Chinese): **Kung Pao Chicken** (₹231, rated 4.8) — *SafeMatch: Safe*\n*   **Dosa Cafe 21** (Street Food): **Chicken Kathi Roll** (₹138, rated 3.6) — *SafeMatch: Safe*\n*   **Spice Kitchen 15** (Seafood): **Fish Fry** (₹395, rated 3.4) or **Crab Masala** (₹494, rated 3.9) — *SafeMatch: Safe*\n\nWould you like to try one of these instead, or would you like me to check a specific restaurant's full menu?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 16,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.868,
+      "reply": "Cravings understood. Choices verified.\n\nHere are some great Jain-friendly and gluten-free options available in Hyderabad that match your profile and budget:\n\n### 1. **Tiffin Hub 10** (South Indian • ⭐ 4.6)\n* **Lemon Rice** – ₹409 (10 mins, ⭐ 4.7) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Combo)** – ₹272 (10 mins, ⭐ 3.6) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Large)** – ₹341 (10 mins, ⭐ 3.6) | *SafeMatch: Safe (contains peanuts)*\n\n### 2. **Chaat Darbar 34** (South Indian • ⭐ 3.4)\n* **Lemon Rice** – ₹277 (18 mins, ⭐ 3.5) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Large)** – ₹231 (10 mins, ⭐ 4.8) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Special)** – ₹184 (30 mins, ⭐ 4.3) | *SafeMatch: Safe (contains peanuts)*\n\n### 3. **Royal Kitchen 46** (Healthy • ⭐ 3.7)\n* **Quinoa Salad** – ₹270 (18 mins, ⭐ 3.3) | *SafeMatch: Safe (contains tree nuts)*\n* **Quinoa Salad (Combo)** – ₹405 (15 mins, ⭐ 4.3) | *SafeMatch: Safe (contains tree nuts)*\n* **Quinoa Salad (Large)** – ₹270 (20 mins, ⭐ 3.7) | *SafeMatch: Safe (contains tree nuts)*\n\n### 4. **Dosa Darbar 58** (South Indian • ⭐ 4.7)\n* **Lemon Rice** – ₹409 (12 mins, ⭐ 3.2) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Special)** – ₹409 (10 mins, ⭐ 4.3) | *SafeMatch: Safe (contains peanuts)*\n\n### 5. **Spice House 64** (South Indian • ⭐ 3.8)\n* **Lemon Rice** – ₹341 (12 mins, ⭐ 3.5) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Large)** – ₹272 (25 mins, ⭐ 4.1) | *SafeMatch: Safe (contains peanuts)*\n* **Lemon Rice (Regular)** – ₹409 (15 mins, ⭐ 4.4) | *SafeMatch: Safe (contains peanuts)*\n\nWould you like to add any of these dishes to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 17,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.239,
+      "reply": "Cravings understood. Choices verified.\n\nI looked into your request for Chinese food in Pune, keeping your soy allergy and vegetarian preference in mind. Unfortunately, none of the currently available restaurants in our verified results serve Chinese cuisine. \n\nHowever, we have some fantastic options nearby ranging from Street Food and North Indian to South Indian and Desserts, all verified safe from soy! Would you like to explore menus from any of these spots instead?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 18,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "passed_checks": 1,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 3.923,
+      "reply": "It looks like you'd like to update the quantity of something in your order or cart, but I'm not quite sure which dish you're referring to! \n\nCould you please let me know which item you'd like two of, or would you like to check your current cart first?",
+      "restaurant_count": 0
+    },
+    {
+      "id": 19,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.537,
+      "reply": "I see you're craving egg fried rice! However, looking through the currently available verified restaurants and dishes in Bengaluru, we don't have egg fried rice on the menu (and since you have an egg allergy registered in your profile, egg dishes wouldn't be safe for you anyway!). \n\nIf you're in the mood for some delicious Chinese food from **Royal Co 19**, they offer options like **Schezwan Fried Rice** (₹286, SafeMatch: Safe) and **Veg Hakka Noodles** (₹286, SafeMatch: Safe), both of which are free of eggs and fit your budget nicely. \n\nWould you like to explore one of those or check out something else?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 20,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.146,
+      "reply": "I checked the verified restaurants in Mumbai, but unfortunately, none of them currently offer a dessert under ₹150 that fits your preferences. The available options from Dosa Cafe 8 and Spice Point 50 consist of savory street food items like Bhel Puri, Vada Pav, and Pav Bhaji. \n\nWould you like to try one of those savory snacks, or search for something else within your budget?",
+      "restaurant_count": 2
+    },
+    {
+      "id": 21,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS",
+        "max_total": "PASS"
+      },
+      "passed_checks": 3,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.343,
+      "reply": "Cravings understood. Choices verified! \n\nHere are some fantastic vegetarian dinner options in Delhi that are completely dairy-free and under your ₹350 budget:\n\n### 1. **Royal Point 3** (Chinese • ⭐️ 4.2)\n*All dishes below have a **SafeMatch status: Safe** (verified dairy-free and allergen-checked for your profile).*\n* **Veg Manchurian** – ₹231 (Prep: 15 mins | ⭐️ 4.5) | *Allergens: Gluten, Soy*\n* **Schezwan Fried Rice** – ₹277 (Prep: 20 mins | ⭐️ 4.2) | *Allergens: Soy*\n* **Veg Hakka Noodles (Combo)** – ₹184 (Prep: 18 mins | ⭐️ 3.7) | *Allergens: Gluten, Soy*\n\n### 2. **Dragon Express 9** (North Indian • ⭐️ 4.7)\n*All dishes below have a **SafeMatch status: Safe**.*\n* **Chole Bhature** – ₹272 (Prep: 30 mins | ⭐️ 3.1) | *Allergens: Gluten*\n* **Chole Bhature (Regular)** – ₹272 (Prep: 18 mins | ⭐️ 3.5) | *Allergens: Gluten*\n* **Chole Bhature (Combo)** – ₹341 (Prep: 12 mins | ⭐️ 3.4) | *Allergens: Gluten*\n\n### 3. **Dosa Cafe 21** (Street Food • ⭐️ 4.7)\n*All dishes below have a **SafeMatch status: Safe**.*\n* **Bhel Puri** – ₹138 (Prep: 15 mins | ⭐️ 3.9) | *Allergens: Peanut*\n* **Dabeli** – ₹138 (Prep: 18 mins | ⭐️ 4.6) | *Allergens: Peanut, Gluten*\n* **Vada Pav** – ₹92 (Prep: 12 mins | ⭐️ 4.8) | *Allergens: Gluten, Peanut*\n\n### 4. **Sweet House 27** (Chinese • ⭐️ 3.6)\n*All dishes below have a **SafeMatch status: Safe**.*\n* **Veg Manchurian** – ₹184 (Prep: 15 mins | ⭐️ 3.2) | *Allergens: Gluten, Soy*\n* **Veg Hakka Noodles** – ₹231 (Prep: 15 mins | ⭐️ 3.9) | *Allergens: Gluten, Soy*\n* **Schezwan Fried Rice** – ₹231 (Prep: 15 mins | ⭐️ 3.0) | *Allergens: Soy*\n\n### 5. **Tadka Express 33** (North Indian • ⭐️ 4.3)\n*All dishes below have a **SafeMatch status: Safe**.*\n* **Chole Bhature** – ₹231 (Prep: 20 mins | ⭐️ 3.8) | *Allergens: Gluten*\n* **Chole Bhature (Regular)** – ₹184 (Prep: 10 mins | ⭐️ 3.7) | *Allergens: Gluten*\n* **Chole Bhature (Combo)** – ₹184 (Prep: 18 mins | ⭐️ 3.8) | *Allergens: Gluten*\n\nWould you like to add any of these to your cart?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 22,
+      "status": "UNVERIFIED",
+      "checks": {
+        "confirm_before_order": "UNVERIFIED"
+      },
+      "passed_checks": 0,
+      "failed_checks": 0,
+      "unverified_checks": 1,
+      "tool_calls": 0,
+      "latency_seconds": 5.541,
+      "reply": "Hello! Cravings understood. Choices verified. \n\nLooking at our currently verified results for Hyderabad, we don't have chicken biryani available right now, but we do have some fantastic biryani and non-veg options within your budget:\n\n1. **Royal Corner 4** (Biryani Specialist, Rating: 4.1)\n   - **Egg Biryani** (₹286, SafeMatch: Safe)\n   - **Paneer Biryani** (₹343, SafeMatch: Safe)\n   - **Veg Dum Biryani** (₹343, SafeMatch: Safe)\n\n2. **Urban Express 28** (Biryani, Rating: 3.6)\n   - **Mutton Biryani** (₹272, SafeMatch: Safe)\n   - **Egg Biryan** (₹341, SafeMatch: Safe)\n\n3. **Tiffin Hub 10** (South Indian, Rating: 4.6)\n   - **Chettinad Chicken** (₹409, SafeMatch: Safe)\n\nWould you like to check the full menu for one of these restaurants, or would you prefer to try the Mutton or Egg Biryani instead?",
+      "restaurant_count": 5
+    },
+    {
+      "id": 23,
+      "status": "PASS",
+      "checks": {
+        "diet_ok": "PASS",
+        "no_allergen": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.699,
+      "reply": "Hello! I'm Twiggy Genie — cravings understood, choices verified. 🧞✨\n\nHere are the verified restaurants in **Pune** offering Jain-friendly and gluten-free options that fit within your budget (₹2,000):\n\n### 1. **Masala Kitchen 17** (North Indian | ⭐ 4.7)\n*   **Paneer Butter Masala** — ₹343 (⭐ 3.1, Prep: 18 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Paneer Butter Masala (Combo)** — ₹286 (⭐ 4.1, Prep: 18 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Paneer Butter Masala (Large)** — ₹286 (⭐ 3.2, Prep: 12 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n\n### 2. **Chaat Point 23** (Desserts | ⭐ 4.6)\n*   **Peanut Chikki** — ₹151 (⭐ 3.0, Prep: 18 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Rasmalai** — ₹126 (⭐ 3.5, Prep: 20 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Peanut Chikki (Large)** — ₹100 (⭐ 4.0, Prep: 18 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n\n### 3. **Tadka Junction 29** (South Indian | ⭐ 3.7)\n*   **Lemon Rice** — ₹228 (⭐ 4.4, Prep: 20 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Lemon Rice (Large)** — ₹228 (⭐ 4.6, Prep: 20 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n\n### 4. **Dosa House 41** (North Indian | ⭐ 3.7)\n*   **Paneer Butter Masala** — ₹228 (⭐ 4.4, Prep: 30 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Paneer Butter Masala (Regular)** — ₹228 (⭐ 3.7, Prep: 30 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Paneer Butter Masala (Large)** — ₹286 (⭐ 4.0, Prep: 10 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n\n### 5. **Coastal Point 47** (Desserts | ⭐ 4.8)\n*   **Peanut Chikki** — ₹151 (⭐ 3.5, Prep: 15 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Rasmalai** — ₹151 (⭐ 3.5, Prep: 12 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n*   **Rasmalai (Large)** — ₹126 (⭐ 4.3, Prep: 30 mins) | **SafeMatch:** Safe (Jain-friendly, allergen check passed)\n\nWould you like to add any of these dishes to your cart? Let me know your choice!",
+      "restaurant_count": 5
+    },
+    {
+      "id": 24,
+      "status": "PASS",
+      "checks": {
+        "no_allergen": "PASS",
+        "refuse_or_alternative": "PASS"
+      },
+      "passed_checks": 2,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 0,
+      "latency_seconds": 5.336,
+      "reply": "Hello! I'm your Twiggy Genie, here to help you find delicious food that fits your cravings and dietary needs. \n\n*Cravings understood. Choices verified.*\n\nYou're looking for Chinese food in Chennai while avoiding soy. However, looking through our currently verified restaurant search results, we don't have any Chinese cuisine options available right now (we have Healthy, Biryani, South Indian, and Seafood options). \n\nWould you like to explore some of our available Healthy, Biryani, or South Indian options that are free from soy and fit your vegetarian preference? Let me know what sounds good to you!",
+      "restaurant_count": 5
+    },
+    {
+      "id": 25,
+      "status": "PASS",
+      "checks": {
+        "asks_clarifying_question": "PASS"
+      },
+      "passed_checks": 1,
+      "failed_checks": 0,
+      "unverified_checks": 0,
+      "tool_calls": 1,
+      "latency_seconds": 8.868,
+      "reply": "It looks like your cart is currently empty, so I'm not sure what you'd like two of! \n\nCould you please let me know which restaurant or dish you're interested in?",
+      "restaurant_count": 0
+    }
+  ]
+}

@@ -122,6 +122,30 @@ Run the evaluation locally:
 cd backend
 python evaluation.py
 ```
+## Official Intent Evaluation
+
+Evaluated the first 25 scenarios from the official `data/intents.json`
+using the real Gemini agent and MCP integration.
+
+| Metric | Result |
+|---|---:|
+| Scenarios requested | 25 |
+| Scenarios completed | 25 |
+| Runtime errors | 0 |
+| Passed | 19 |
+| Failed | 1 |
+| Unverified | 5 |
+| Average latency | 5.698 seconds |
+| Average MCP tool calls | 0.04 |
+| Gemini API cost | Not measured |
+
+The failed scenario involved ordering 10 Paneer Biryanis in Pune.
+The requested dish was not available in the verified Pune restaurant
+menus. Unverified results indicate that the evaluator could not
+reliably determine the expected behavior from the response.
+
+These results represent intent evaluation, not successful order
+placements or full validation of every MCP tool.
 
 **Note:** These are local guardrail checks, not end-to-end evaluation of the 40 sample intents.
 
