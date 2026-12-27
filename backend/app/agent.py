@@ -102,7 +102,7 @@ def filter_genie_recommendations(
         restaurant_id = restaurant.get("id")
 
         matching_dishes = []
-        seen_dishes = set()
+        
 
         for dish in DISHES:
             if dish.get("restaurant_id") != restaurant_id:
@@ -148,12 +148,7 @@ def filter_genie_recommendations(
                 str(dish.get("name", ""))
             ).strip()
 
-            normalized_name = dish_name.casefold()
-
-            if normalized_name in seen_dishes:
-                continue
-
-            seen_dishes.add(normalized_name)
+            
 
             clean_dish = {
                 "id": dish.get("id"),

@@ -1096,28 +1096,16 @@ export default function App() {
                                   restaurant.cuisine
                                 );
 
-                                const seenDishes = new Set();
+                                
 
-                                const uniqueDishes = (
-                                  recommendation.matching_dishes || []
-                                )
-                                  .map(dish => ({
-                                    ...dish,
-                                    name: decodeHtmlEntities(dish.name)
-                                  }))
-                                  .filter(dish => {
-                                    const normalizedName = dish.name
-                                      .trim()
-                                      .toLowerCase();
-
-                                    if (seenDishes.has(normalizedName)) {
-                                      return false;
-                                    }
-
-                                    seenDishes.add(normalizedName);
-                                    return true;
-                                  })
-                                  .slice(0, 3);
+                               const uniqueDishes = (
+                                recommendation.matching_dishes || []
+                              )
+                                .map(dish => ({
+                                ...dish,
+                              name: decodeHtmlEntities(dish.name)
+                              }))
+                              .slice(0, 3);
 
                                 return (
                                   <button
