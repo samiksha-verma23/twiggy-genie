@@ -10,12 +10,22 @@ def check_dish_safety(dish: dict, profile: dict) -> dict:
         "milk products": "milk",
     }
 
+    allergen_values = []
+
+    for key in ("allergens", "chat_allergens"):
+        values = profile.get(key, [])
+        if isinstance(values, str):
+            values = [values]
+        if isinstance(values, (list, tuple, set)):
+            allergen_values.extend(values)
+
     user_allergens = {
         allergen_aliases.get(
             str(item).strip().lower(),
             str(item).strip().lower()
         )
-        for item in profile.get("allergens", [])
+        for item in allergen_values
+        if str(item).strip()
     }
 
     dish_type = str(dish.get("veg_type", "")).lower()

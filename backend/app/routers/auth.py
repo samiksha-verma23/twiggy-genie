@@ -14,6 +14,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+eval_router = APIRouter(prefix="/api/eval", tags=["Evaluation"])
 
 security = HTTPBearer(auto_error=False)
 
@@ -91,6 +92,11 @@ class LoginRequest(BaseModel):
     email: EmailStr
     password: str
 
+class EvalTokenRequest(BaseModel):
+    diet: str
+    allergens: list[str] = Field(default_factory=list)
+    city: str
+    budget: float = Field(gt=0)
 
 def hash_password(password: str, salt: bytes | None = None):
     salt = salt or secrets.token_bytes(16)
@@ -279,3 +285,43 @@ def update_profile(
         "message": "Profile updated successfully",
         "profile": user["profile"]
     }
+
+@eval_router.post("/token")
+def create_eval_token(request: EvalTokenRequest):
+    allowed_diets = ["veg", "jain", "eggetarian", "nonveg"]
+
+    if request.diet not in allowed_diets:
+        raise HTTPException(status_code=400, detail="Invalid diet")
+
+    if not request.city.strip():
+        raise HTTPException(status_code=400, detail="City is required")
+
+    user_id = str(uuid4())
+    email = f"eval-{user_id}@twiggy.local"
+
+    salt, password_hash = hash_password(secrets.token_urlsafe(32))
+
+    user = {
+        "user_id": user_id,
+        "name": "Evaluation User",
+        "email": email,
+        "password_salt": salt,
+        "password_hash": password_hash,
+        "profile": {
+            "city": request.city.strip(),
+            "diet": request.diet,
+            "allergens": request.allergens,
+            "budget": request.budget,
+            "address": None
+        }
+    }
+
+    token = secrets.token_urlsafe(32)
+
+    save_user(user)
+    save_session(token, user_id)
+
+    USERS[user_id] = user
+    SESSIONS[token] = user_id
+
+    return {"token": token}

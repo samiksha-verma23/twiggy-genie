@@ -7,7 +7,7 @@ from app.routers.orders import router as orders_router
 from app.routers.health import router as health_router
 from app.routers.cart import router as cart_router
 from app.routers.catalogue import router as catalogue_router
-from app.routers.auth import router as auth_router
+from app.routers.auth import router as auth_router, eval_router
 from app.routers.chat import router as chat_router
 import os
 @asynccontextmanager
@@ -20,6 +20,7 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
 
 frontend_url = os.getenv("FRONTEND_URL", "")
 
@@ -41,8 +42,10 @@ app.include_router(catalogue_router)
 app.include_router(cart_router)
 app.include_router(orders_router)
 app.include_router(auth_router)
+app.include_router(eval_router)
 app.include_router(chat_router)
-app.mount("/mcp", mcp.streamable_http_app())
+app.mount("/", mcp.streamable_http_app())
+
 
 @app.get("/")
 def home():

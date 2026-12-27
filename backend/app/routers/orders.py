@@ -8,7 +8,8 @@ from pydantic import BaseModel
 
 from app.routers.cart import CARTS
 from app.routers.auth import get_current_user
-from app.data_store import RESTAURANTS
+from app.data_store import RESTAURANTS, DISHES
+from app.safety import check_dish_safety
 from html import unescape
 
 router = APIRouter(prefix="/api/orders", tags=["Orders"])
@@ -53,6 +54,33 @@ def add_status_event(order, status, note):
         "note": note
     })
 
+def validate_order_safety(items, user):
+    profile = user.get("profile") or {}
+
+    for item in items:
+        dish_id = item.get("dish_id")
+
+        dish = next(
+            (d for d in DISHES if d.get("id") == dish_id),
+            None
+        )
+
+        if not dish:
+            raise HTTPException(
+                status_code=400,
+                detail="A cart dish could not be verified. Please update your cart."
+            )
+
+        safety = check_dish_safety(dish, profile)
+
+        if safety.get("status") != "safe":
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"{dish.get('name', 'A cart dish')} cannot be ordered: "
+                    + ", ".join(safety.get("reasons", []))
+                )
+            )
 
 @router.post("/preview")
 def preview_order(user: dict = Depends(get_current_user)):
@@ -64,7 +92,7 @@ def preview_order(user: dict = Depends(get_current_user)):
             status_code=400,
             detail="Cart is empty"
         )
-
+    validate_order_safety(cart["items"], user)
     restaurant = next(
         (
             r for r in RESTAURANTS
@@ -123,7 +151,7 @@ def place_order(
             status_code=400,
             detail="Explicit order confirmation is required"
         )
-
+    
     preview = PREVIEWS.get(request.confirmation_id)
 
     if not preview or preview["user_id"] != user["user_id"]:
@@ -157,6 +185,7 @@ def place_order(
             status_code=400,
             detail="Restaurant is no longer available"
         )
+    validate_order_safety(preview["items"], user)
 
     order_id = f"TG-{uuid4().hex[:8].upper()}"
     created_at = current_timestamp()

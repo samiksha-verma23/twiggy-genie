@@ -2,12 +2,15 @@
 import json
 import re
 import html
+
 from google import genai
 
 from app.config import GEMINI_API_KEY
 from app.mcp_client import call_mcp_tool, get_mcp_tools
 from app.data_store import RESTAURANTS, DISHES
 from app.safety import check_dish_safety
+from app.routers.auth import get_db
+
 
 if not GEMINI_API_KEY:
     raise ValueError("Gemini API key missing. Check your root .env file.")
@@ -78,6 +81,7 @@ def convert_schema(schema):
 
     return result
 
+
 def filter_genie_recommendations(
     restaurants,
     profile,
@@ -110,10 +114,8 @@ def filter_genie_recommendations(
             if budget > 0 and price > budget:
                 continue
 
-            # Verify diet and allergens before recommending.
             safety = check_dish_safety(dish, profile)
 
-            # Never recommend unsafe or unverified dishes.
             if safety.get("status") != "safe":
                 continue
 
@@ -129,8 +131,16 @@ def filter_genie_recommendations(
             seen_dishes.add(normalized_name)
 
             clean_dish = {
-                **dish,
+                "id": dish.get("id"),
+                "restaurant_id": dish.get("restaurant_id"),
                 "name": dish_name,
+                "veg_type": dish.get("veg_type"),
+                "jain_friendly": dish.get("jain_friendly"),
+                "spice_level": dish.get("spice_level"),
+                "allergens": dish.get("allergens"),
+                "price": dish.get("price"),
+                "prep_minutes": dish.get("prep_minutes"),
+                "rating": dish.get("rating"),
                 "safety": safety
             }
 
@@ -143,13 +153,17 @@ def filter_genie_recommendations(
             continue
 
         clean_restaurant = {
-            **restaurant,
+            "id": restaurant.get("id"),
             "name": html.unescape(
                 str(restaurant.get("name", ""))
             ),
+            "city": restaurant.get("city"),
             "cuisine": html.unescape(
                 str(restaurant.get("cuisine", ""))
-            )
+            ),
+            "rating": restaurant.get("rating"),
+            "address": restaurant.get("address"),
+            "is_open": restaurant.get("is_open")
         }
 
         filtered.append({
@@ -161,6 +175,7 @@ def filter_genie_recommendations(
             break
 
     return filtered
+
 
 def detect_vegetarian_request(message, profile):
     message_requests_veg = bool(
@@ -186,19 +201,25 @@ def detect_vegetarian_request(message, profile):
 
     return message_requests_veg or profile_requests_veg
 
+
 def extract_chat_allergens(message, profile):
-    """Combine explicitly mentioned chat allergies with saved profile allergies."""
+    """Extract allergy mentions and include saved profile allergies."""
 
     aliases = {
         "peanut": r"peanuts?|groundnuts?",
-        "tree_nut": r"tree nuts?|almonds?|cashews?|walnuts?|pistachios?|hazelnuts?",
+        "tree_nut": (
+            r"tree nuts?|almonds?|cashews?|walnuts?|"
+            r"pistachios?|hazelnuts?"
+        ),
         "milk": r"milk|dairy",
         "egg": r"eggs?",
         "soy": r"soy(?:beans?)?",
         "wheat": r"wheat|gluten",
         "sesame": r"sesame|til",
         "fish": r"fish",
-        "shellfish": r"shellfish|prawns?|shrimp|crabs?|lobsters?"
+        "shellfish": (
+            r"shellfish|prawns?|shrimp|crabs?|lobsters?"
+        )
     }
 
     existing = profile.get("allergens", [])
@@ -223,14 +244,14 @@ def extract_chat_allergens(message, profile):
             rf".{{0,40}}\b(?:{term})\b)"
             rf"|(?:\b(?:{term})\b.{{0,40}}"
             rf"\b(?:allerg\w*|intolerant)\b)"
-            rf"|(?:\b(?:avoid|without|no)\b.{{0,20}}\b(?:{term})\b)"
+            rf"|(?:\b(?:avoid|without|no)\b.{{0,20}}"
+            rf"\b(?:{term})\b)"
         )
 
         if re.search(pattern, text):
             detected.add(allergen)
 
     return sorted(detected)
-
 
 
 def extract_city(message, profile):
@@ -271,8 +292,7 @@ async def generate_response(
     # Get available MCP tools.
     mcp_tools = await get_mcp_tools(token)
 
-    # Restaurant discovery is handled directly from our verified
-    # local dataset. Keep the other MCP tools available to Gemini.
+    # Keep all MCP tools except restaurant search.
     gemini_tools = [
         {
             "type": "function",
@@ -289,15 +309,63 @@ async def generate_response(
     if not isinstance(profile, dict):
         profile = {}
 
-    # Merge allergies mentioned in chat with saved profile allergies.
-    effective_profile = dict(profile)
-    effective_profile["allergens"] = extract_chat_allergens(
-        message,
-        profile
-    )
-    print("GENIE ACTIVE ALLERGIES:", effective_profile["allergens"])
+    # -------------------------------------------------
+    # Persist allergies explicitly mentioned in chat.
+    # -------------------------------------------------
 
-    
+    existing_chat_allergens = profile.get(
+        "chat_allergens", []
+    )
+
+    if isinstance(existing_chat_allergens, str):
+        existing_chat_allergens = [existing_chat_allergens]
+
+    if not isinstance(
+        existing_chat_allergens,
+        (list, tuple, set)
+    ):
+        existing_chat_allergens = []
+
+    chat_allergens = {
+        str(item).strip().lower()
+        for item in existing_chat_allergens
+        if str(item).strip()
+    }
+
+    newly_detected = extract_chat_allergens(
+        message,
+        {}
+    )
+
+    chat_allergens.update(newly_detected)
+
+    profile["chat_allergens"] = sorted(chat_allergens)
+
+    # Save to the existing SQLite user profile.
+    with get_db() as connection:
+        connection.execute(
+            "UPDATE users SET profile = ? WHERE user_id = ?",
+            (
+                json.dumps(profile),
+                user["user_id"]
+            )
+        )
+
+    # The safety checker reads both allergens and chat_allergens.
+    effective_profile = dict(profile)
+
+    print(
+        "GENIE ACTIVE ALLERGIES:",
+        sorted(
+            set(profile.get("allergens", []))
+            | chat_allergens
+        )
+    )
+
+    # -------------------------------------------------
+    # Restaurant discovery.
+    # -------------------------------------------------
+
     discovery_keywords = (
         "restaurant",
         "restaurants",
@@ -335,16 +403,15 @@ async def generate_response(
 
         if city:
 
-            # Search actual local restaurant records.
             city_restaurants = [
                 restaurant
                 for restaurant in RESTAURANTS
-                if str(restaurant.get("city", "")).strip().lower()
-                == city.lower()
+                if str(
+                    restaurant.get("city", "")
+                ).strip().lower() == city.lower()
                 and restaurant.get("is_open", False)
             ]
 
-            # Match actual dishes to those restaurants.
             restaurant_recommendations = (
                 filter_genie_recommendations(
                     city_restaurants,
@@ -357,7 +424,10 @@ async def generate_response(
 
             print("GENIE SEARCH CITY:", city)
             print("GENIE VEGETARIAN FILTER:", vegetarian)
-            print("GENIE RESTAURANTS FOUND:", len(city_restaurants))
+            print(
+                "GENIE RESTAURANTS FOUND:",
+                len(city_restaurants)
+            )
             print(
                 "GENIE RECOMMENDATIONS:",
                 len(restaurant_recommendations)
@@ -389,11 +459,15 @@ async def generate_response(
                 "to search in."
             )
 
-    # Ask Gemini to generate the conversational response.
+    # -------------------------------------------------
+    # Gemini interaction.
+    # -------------------------------------------------
+
     interaction = client.interactions.create(
         model=MODEL,
         input=(
-            f"Authenticated user profile: {json.dumps(effective_profile)}\n\n"
+            f"Authenticated user profile: "
+            f"{json.dumps(effective_profile)}\n\n"
             f"User request: {message}"
             f"{discovery_context}"
         ),
@@ -405,7 +479,10 @@ async def generate_response(
         tool.name for tool in mcp_tools
     }
 
-    # Handle MCP tool calls such as cart and menu operations.
+    # -------------------------------------------------
+    # MCP tool execution.
+    # -------------------------------------------------
+
     for _ in range(6):
 
         function_calls = [
@@ -416,7 +493,10 @@ async def generate_response(
 
         if not function_calls:
             return {
-                "reply": interaction.output_text or "How can I help you?",
+                "reply": (
+                    interaction.output_text
+                    or "How can I help you?"
+                ),
                 "restaurants": restaurant_recommendations
             }
 

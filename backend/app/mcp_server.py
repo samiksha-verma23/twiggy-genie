@@ -6,7 +6,11 @@ from app.data_store import RESTAURANTS, DISHES
 from app.safety import check_dish_safety
 from app.routers.auth import USERS, SESSIONS
 from app.routers.cart import CARTS
-from app.routers.orders import PREVIEWS, ORDERS
+from app.routers.orders import (
+    PREVIEWS,
+    ORDERS,
+    validate_order_safety
+)
 from uuid import uuid4
 from datetime import datetime, timedelta, timezone
 
@@ -161,7 +165,16 @@ def get_menu(restaurant_id: str, ctx: Context) -> dict:
 
     menu = [
         {
-            **dish,
+            "id": dish.get("id"),
+            "restaurant_id": dish.get("restaurant_id"),
+            "name": dish.get("name"),
+            "veg_type": dish.get("veg_type"),
+            "jain_friendly": dish.get("jain_friendly"),
+            "spice_level": dish.get("spice_level"),
+            "allergens": dish.get("allergens"),
+            "price": dish.get("price"),
+            "prep_minutes": dish.get("prep_minutes"),
+            "rating": dish.get("rating"),
             "safety": check_dish_safety(dish, profile)
         }
         for dish in DISHES
@@ -169,7 +182,7 @@ def get_menu(restaurant_id: str, ctx: Context) -> dict:
     ]
 
     return {
-        "restaurant": restaurant["name"],
+        "restaurant": restaurant.get("name"),
         "count": len(menu),
         "menu": menu
     }
@@ -278,6 +291,11 @@ def preview_order(ctx: Context) -> dict:
     if not cart or not cart.get("items"):
         return {"error": "Cart is empty"}
 
+    try:
+        validate_order_safety(cart["items"],user)
+    except Exception as error:
+        return {"error": str(error.detail) if hasattr(error, "detail") else str(error)}
+
     restaurant = next(
         (r for r in RESTAURANTS if r["id"] == cart["restaurant_id"]),
         None
@@ -346,6 +364,10 @@ def place_order(
 
     if not restaurant or not restaurant.get("is_open", False):
         return {"error": "Restaurant is no longer available"}
+    try:
+        validate_order_safety(preview["items"], user)
+    except Exception as error:
+        return {"error": str(error.detail) if hasattr(error, "detail") else str(error)}
 
     order_id = f"TG-{uuid4().hex[:8].upper()}"
 

@@ -97,6 +97,34 @@ The frontend and backend will start using the project's development script.
 
 Twiggy Genie provides dietary and allergen information based on available project data. Missing or unavailable allergen information should not be interpreted as confirmation that a dish is safe. Users should verify critical allergy requirements with the restaurant.
 
+## 🧪 Evaluation Results
+
+Twiggy Genie includes a local safety evaluation script covering natural-language allergy detection and food safety guardrails.
+
+| Test Category | Passed | Failed |
+|---|---:|---:|
+| Allergy phrase detection | 25 | 0 |
+| Profile allergen merging | 1 | 0 |
+| Dish safety guardrails | 4 | 0 |
+| **Total** | **30** | **0** |
+
+**Evaluation status:** 30/30 local checks passed.
+
+The tests cover:
+- Detecting allergens from natural-language messages.
+- Combining saved profile allergens with conversational allergens.
+- Blocking dishes containing declared allergens.
+- Treating missing allergen information as unknown rather than safe.
+
+Run the evaluation locally:
+
+```bash
+cd backend
+python evaluation.py
+```
+
+**Note:** These are local guardrail checks, not end-to-end evaluation of the 40 sample intents.
+
 ## 🎯 Project Objective
 
 To demonstrate how conversational AI and the Model Context Protocol can make food discovery and ordering more accessible through natural language interactions.
